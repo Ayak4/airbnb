@@ -1,8 +1,6 @@
 "use client";
-import { Field, UseFormRegister, FieldErrors, FieldValues } from "react-hook-form";
-import { BiDollar } from "react-icons/bi";
-
-   
+import { UseFormRegister, FieldErrors, FieldValues } from "react-hook-form";
+import { formatVndInput, parseVndToNumber } from "@/app/libs/formatVnd";
 
 interface InputProps {
     id: string;
@@ -25,20 +23,31 @@ const Input: React.FC<InputProps> = ({
     register,
     errors
 }) => {
+    const registration = register(id, {
+        required,
+        setValueAs: formatPrice ? parseVndToNumber : undefined,
+    });
+
     return ( 
         <div className="relative w-full">
             {formatPrice && (
-                <BiDollar
-                size={24}
-                className="absolute text-neutral-700 top-5 left-2"
-                />
+                <span className="absolute text-neutral-700 top-5 left-3 text-sm font-semibold">
+                  đ
+                </span>
             )}
             <input
                 id={id}
                 disabled={disabled}
-                {...register(id, {required})}
+                {...registration}
                 placeholder=" "
-                type={type}
+                type={formatPrice ? "text" : type}
+                inputMode={formatPrice ? "numeric" : undefined}
+                onChange={(event) => {
+                    if (formatPrice) {
+                        event.target.value = formatVndInput(event.target.value);
+                    }
+                    registration.onChange(event);
+                }}
                 className={`
                 peer
                 w-full

@@ -7,10 +7,10 @@ import RegisterModal from "./components/modals/RegisterModal";
 import ToasterProvider from "./providers/ToasterProvider";
 import LoginModal from "./components/modals/LoginModal";
 import getCurrentUser from "./actions/getCurrentUser";
-import SearchModal from "./components/modals/SearchModal";
+import ChatWidget from "./components/chat/ChatWidget";
 export const metadata = {
   title: "Lumora",
-  description: "Book unique homes and experiences all over the world - Lumora",
+  description: "Tìm phòng trọ, homestay và khách sạn trên Lumora",
 };
 
 const font = Nunito({
@@ -24,17 +24,17 @@ export default async function RootLayout({
 }) {
   const currentUser = await getCurrentUser();
   return (
-    <html lang="en">
+    <html lang="vi">
       <body className={font.className}>
         <ClientOnly>
           <ToasterProvider />
-          <SearchModal />
           <LoginModal />
           <RegisterModal />
           <RentModal />        
           <Navbar currentUser={currentUser}/>
         </ClientOnly>
-        <div className="pb-20 pt-28">
+        <ChatWidget />
+        <div className="pb-20 pt-8">
         
         {children}
 

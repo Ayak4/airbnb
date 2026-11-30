@@ -4,7 +4,8 @@ import ClientOnly from "../components/ClientOnly";
 import PropertiesClient from "./PropertiesClient";
 import getCurrentUser from "../actions/getCurrentUser";
 import getListings from "../actions/getListings";
-import TripsClient from "./PropertiesClient";
+import getUnreadHostReservationCount from "../actions/getUnreadHostReservationCount";
+import { isHostRole } from "../constants/account";
 
 const PropertiesPage = async () => {
     
@@ -14,36 +15,35 @@ const PropertiesPage = async () => {
         return (
             <ClientOnly>
                 <EmptyState
-                    title="Unauthorized"
-                    subtitle="Please login"
+                    title="Bạn chưa đăng nhập"
+                    subtitle="Đăng nhập bằng tài khoản Người cho thuê để xem tin của bạn."
                 />
             </ClientOnly>
         )
     }
 
-    const listings = await getListings({
-        userId: currentUser.id
-    });
-
-    if (listings.length === 0) {
+    if (!isHostRole(currentUser.role)) {
         return (
             <ClientOnly>
                 <EmptyState
-                    title="No properties found"
-                    subtitle="Looks like you have no properties"
+                    title="Trang dành cho người cho thuê"
+                    subtitle="Dùng tài khoản Người cho thuê để quản lý tin đăng và đặt chỗ từ khách."
                 />
             </ClientOnly>
         )
     }
 
+    const [listings, unreadBookingCount] = await Promise.all([
+        getListings({ userId: currentUser.id }),
+        getUnreadHostReservationCount(currentUser.id),
+    ]);
+
     return (
         <ClientOnly>
-            <div className="pt-24">
-                <PropertiesClient
-                    listings={listings}
-                    currentUser={currentUser}
-                />
-            </div>
+            <PropertiesClient
+                listings={listings}
+                unreadBookingCount={unreadBookingCount}
+            />
         </ClientOnly>
     )
 }

@@ -14,8 +14,8 @@ const TripsPage = async () => {
         return (
             <ClientOnly>
                 <EmptyState
-                    title="Unauthorized"
-                    subtitle="Please login"
+                    title="Bạn chưa đăng nhập"
+                    subtitle="Đăng nhập để xem chuyến đi."
                 />
             </ClientOnly>
         )
@@ -29,8 +29,8 @@ const TripsPage = async () => {
         return (
             <ClientOnly>
                 <EmptyState
-                    title="No trips found"
-                    subtitle="Looks like you have no reservations on your properties"
+                    title="Chưa có chuyến đi"
+                    subtitle="Khi bạn đặt phòng, chuyến đi sẽ hiện ở đây."
                 />
             </ClientOnly>
         )
@@ -38,12 +38,10 @@ const TripsPage = async () => {
 
     return (
         <ClientOnly>
-            <div className="pt-24">
-                <TripsClient
-                    reservations={reservations}
-                    currentUser={currentUser}
-                />
-            </div>
+            <TripsClient
+                reservations={reservations}
+                currentUser={currentUser}
+            />
         </ClientOnly>
     )
 }

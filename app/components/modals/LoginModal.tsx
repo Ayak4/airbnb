@@ -1,8 +1,7 @@
 "use client";
-import  axios from "axios";
 import { signIn } from "next-auth/react";
 import { FcGoogle } from "react-icons/fc";
-import { use, useCallback, useState } from "react";
+import { useCallback, useState } from "react";
 import { FieldValues, SubmitHandler, useForm } from "react-hook-form";
 import useRegisterModal from "@/app/hooks/useRegisterModal";
 import Modal from "./Modal";
@@ -38,13 +37,13 @@ const LoginModal = () => {
             setIsLoading(false);
 
             if (callback?.ok) {
-                toast.success("Logged in successfully!");
+                toast.success("Đăng nhập thành công.");
                 router.refresh();
                 loginModal.onClose();
             }
 
             if (callback?.error) {
-                toast.error(callback.error);
+                toast.error("Email hoặc mật khẩu không đúng.");
             }
         })
         
@@ -58,8 +57,8 @@ const LoginModal = () => {
     const bodyContent = (
         <div className="flex flex-col gap-4">
             <Heading
-            title="Welcome back to Lumora"
-            subtitle="Login to your account!" 
+            title="Chào mừng trở lại Lumora"
+            subtitle="Đăng nhập để đặt phòng và nhắn tin." 
             />
             <Input
             id="email"
@@ -71,7 +70,7 @@ const LoginModal = () => {
              />
             <Input
             id="password"
-            label="Password"
+            label="Mật khẩu"
             disabled={isLoading}
             register={register}
             errors={errors}
@@ -85,7 +84,7 @@ const LoginModal = () => {
             <hr />
             <Button
             outline
-            label="Continue with Google"
+            label="Tiếp tục với Google"
             icon={FcGoogle}
             onClick={() => signIn('google')}
         />
@@ -93,12 +92,12 @@ const LoginModal = () => {
             className="mt-4 font-light text-center text-neutral-500 "
             >
                 <div className="flex flex-row items-center justify-center gap-2">
-                    First time using Lumora? 
+                    Lần đầu dùng Lumora?
                     <span 
                     onClick={toggle}
                     className="font-semibold cursor-pointer text-emerald-800 hover:underline"
                     >
-                        Create an account
+                        Tạo tài khoản
                     </span>
                 </div>
             </div>
@@ -107,7 +106,7 @@ const LoginModal = () => {
     );
     
     return ( 
-        <Modal disabled={isLoading} isOpen={loginModal.isOpen} title="Login" actionLabel="Continue" onClose={loginModal.onClose} onSubmit={handleSubmit(onSubmit)} body={bodyContent} footer={footerContent}/>
+        <Modal disabled={isLoading} isOpen={loginModal.isOpen} title="Đăng nhập" actionLabel="Tiếp tục" onClose={loginModal.onClose} onSubmit={handleSubmit(onSubmit)} body={bodyContent} footer={footerContent}/>
      );
 }
  

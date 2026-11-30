@@ -16,9 +16,8 @@ const FavoritesClient: React.FC<FavoritesClientProps> = ({
     return ( 
         <Container>
             <Heading
-            title="Favorites"
-            subtitle="List of places you favorited!
-            "
+            title="Yêu thích"
+            subtitle="Những chỗ ở bạn đã lưu"
             />
             <div className="
                 mt-10

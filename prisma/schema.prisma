@@ -10,6 +10,7 @@ generator client {
 }
 
 datasource db {
+
   provider = "mongodb"
   url      = env("DATABASE_URL")
 }
@@ -21,6 +22,8 @@ model User {
   emailVerified DateTime? 
   image       String?
   hashedPassword String?
+  role        String   @default("guest")
+  phone       String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
   favoriteIds String[] @db.ObjectId
@@ -28,9 +31,20 @@ model User {
   accounts    Account[]
   listings    Listing[]
   reservations Reservation[]
+  interactions UserInteraction[]
+  hostedConversations Conversation[] @relation("ConversationHost")
+  guestConversations Conversation[] @relation("ConversationGuest")
+  sentMessages Message[]
+  reviews Review[]
+  hostVerificationRequests HostVerificationRequest[] @relation("HostVerificationHost")
+  reviewedHostVerificationRequests HostVerificationRequest[] @relation("HostVerificationReviewer")
+  filedReports Report[] @relation("ReportReporter")
+  reportsAboutUser Report[] @relation("ReportedUser")
+  reviewedReports Report[] @relation("ReportReviewer")
 }
 
 model Account {
+
   id                 String   @id @default(auto()) @map("_id") @db.ObjectId
   userId             String   @db.ObjectId
   type               String
@@ -48,22 +62,55 @@ model Account {
 
   @@unique([provider, providerAccountId])
 }
-  model Listing {
-  id            String    @id @default(auto()) @map("_id") @db.ObjectId
+model Listing {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
   title         String
   description   String
-  imageSrc     String
-  createdAt     DateTime  @default(now())
-  category     String []
-  roomCount    Int
+  imageSrc      String
+  imageSrcs     String[] @default([])
+  createdAt     DateTime @default(now())
+  category      String[]
+  roomCount     Int
   bathroomCount Int
-  guestCount   Int
-  locationValue String
-  userId       String    @db.ObjectId
-  price        Int
+  guestCount    Int
+  province      String?
+  district      String
+  ward          String?
+  addressDetail String?
+  latitude      Float
+  longitude     Float
+  location      Json?
+  embedding     Float[]  @default([])
+  status        String   @default("pending")
+  isAvailable   Boolean? @default(true)
+  userId        String   @db.ObjectId
+  price         Int
 
-  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  reservations Reservation[]
+  // rental_room | homestay | hotel — optional so existing Mongo docs still load
+  listingType String?
+  // night | month
+  priceUnit   String?
+
+  // rental_room
+  electricityPrice Int?
+  waterPrice       Int?
+  deposit          Int?
+
+  // homestay | hotel
+  cancellationPolicy String?
+
+  ratingSum    Int?     @default(0)
+  reviewCount  Int?     @default(0)
+
+  user            User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  reservations    Reservation[]
+  roomTypes       RoomType[]
+  reviews         Review[]
+  interactions    UserInteraction[]
+  reputationScore ReputationScore?
+  availabilities  Availability[]
+  conversations   Conversation[]
+  reports         Report[]
 }
 
 model Reservation {
@@ -74,7 +121,162 @@ model Reservation {
   createdAt  DateTime @default(now())
   listingId  String   @db.ObjectId
   userId     String   @db.ObjectId
+  roomTypeId String?  @db.ObjectId
+  roomTypeName String?
+  roomTypePrice Int?
+  status       String?
+  bookingCode  String?
+  checkedInAt DateTime?
+  hostViewedAt DateTime?
 
   listing    Listing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
   user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  roomType   RoomType? @relation(fields: [roomTypeId], references: [id], onDelete: SetNull)
+  review     Review?
+}
+
+model Review {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  rating        Int
+  comment       String?
+  createdAt     DateTime @default(now())
+  listingId     String   @db.ObjectId
+  userId        String   @db.ObjectId
+  reservationId String   @unique @db.ObjectId
+
+  listing      Listing     @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  user         User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  reservation  Reservation @relation(fields: [reservationId], references: [id], onDelete: Cascade)
+
+  @@index([listingId, createdAt])
+}
+
+model RoomType {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  name        String
+  description String
+  price       Int
+  imageSrcs   String[]
+  bedType       String?
+  bedCount      Int?
+  bathroomCount Int?
+  totalRooms    Int?     @default(1)
+  listingId   String   @db.ObjectId
+  createdAt   DateTime @default(now())
+
+  listing      Listing       @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  reservations Reservation[]
+}
+
+model Availability {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  listingId String   @db.ObjectId
+  date      DateTime
+  isBooked  Boolean  @default(false)
+
+  listing Listing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  @@unique([listingId, date])
+}
+
+model Conversation {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  listingId String   @db.ObjectId
+  hostId    String   @db.ObjectId
+  guestId   String   @db.ObjectId
+  createdAt DateTime @default(now())
+
+  listing  Listing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  host     User    @relation("ConversationHost", fields: [hostId], references: [id], onDelete: Cascade)
+  guest    User    @relation("ConversationGuest", fields: [guestId], references: [id], onDelete: Cascade)
+  messages Message[]
+
+  @@unique([listingId, guestId])
+}
+
+model Message {
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  conversationId String   @db.ObjectId
+  senderId       String   @db.ObjectId
+  content        String
+  createdAt      DateTime @default(now())
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender       User         @relation(fields: [senderId], references: [id], onDelete: Cascade)
+}
+
+model UserInteraction {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String   @db.ObjectId
+  listingId String   @db.ObjectId
+  type      String
+  weight    Float    @default(1.0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  listing Listing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, listingId, type])
+}
+
+model ReputationScore {
+  id               String   @id @default(auto()) @map("_id") @db.ObjectId
+  listingId        String   @unique @db.ObjectId
+  overallScore     Float    @default(0.5)
+  cleanlinessScore Float    @default(0.5)
+  locationScore    Float    @default(0.5)
+  hostScore        Float    @default(0.5)
+  valueScore       Float    @default(0.5)
+  amenitiesScore   Float    @default(0.5)
+  reviewCount      Int      @default(0)
+  updatedAt        DateTime @updatedAt
+
+  listing Listing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+}
+
+model HostVerificationRequest {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  hostId        String   @db.ObjectId
+  contactName   String
+  contactPhone  String
+  note          String?
+  status        String   @default("pending")
+  adminNote     String?
+  reviewerId    String?  @db.ObjectId
+  reviewedAt    DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  host     User  @relation("HostVerificationHost", fields: [hostId], references: [id], onDelete: Cascade)
+  reviewer User? @relation("HostVerificationReviewer", fields: [reviewerId], references: [id], onDelete: SetNull)
+
+  @@index([hostId, createdAt])
+  @@index([status, createdAt])
+}
+
+model Report {
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  reporterId     String   @db.ObjectId
+  listingId      String?  @db.ObjectId
+  reportedUserId String?  @db.ObjectId
+  reason         String
+  details        String?
+  status         String   @default("pending")
+  adminNote      String?
+  reviewerId     String?  @db.ObjectId
+  reviewedAt     DateTime?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  reporter     User     @relation("ReportReporter", fields: [reporterId], references: [id], onDelete: Cascade)
+  listing      Listing? @relation(fields: [listingId], references: [id], onDelete: SetNull)
+  reportedUser User?    @relation("ReportedUser", fields: [reportedUserId], references: [id], onDelete: SetNull)
+  reviewer     User?    @relation("ReportReviewer", fields: [reviewerId], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@index([listingId, status])
+  @@index([reportedUserId, status])
+  @@index([reporterId, status, listingId])
+  @@index([reporterId, status, reportedUserId])
 }

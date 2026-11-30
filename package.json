@@ -6,11 +6,13 @@
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "db:indexes": "node prisma/create-mongodb-indexes.js",
+    "db:seed-locations": "node prisma/seed-listing-locations.js"
   },
   "dependencies": {
     "@next-auth/prisma-adapter": "^1.0.7",
-    "@prisma/client": "^6.14.0",
+    "@prisma/client": "^5.22.0",
     "axios": "^1.11.0",
     "bcrypt": "^6.0.0",
     "date-fns": "^4.1.0",
@@ -18,6 +20,7 @@
     "next": "15.5.0",
     "next-auth": "^4.24.11",
     "next-cloudinary": "^6.16.0",
+    "nodemailer": "^6.10.1",
     "query-string": "^9.2.2",
     "react": "19.1.0",
     "react-date-range": "^2.0.1",
@@ -35,6 +38,7 @@
     "@types/bcrypt": "^6.0.0",
     "@types/leaflet": "^1.9.20",
     "@types/node": "^20",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "^19",
     "@types/react-date-range": "^1.4.10",
     "@types/react-dom": "^19",
@@ -42,7 +46,7 @@
     "eslint": "^9",
     "eslint-config-next": "15.5.0",
     "postcss": "^8.5.6",
-    "prisma": "^6.14.0",
+    "prisma": "^5.22.0",
     "tailwindcss": "^3.4.13",
     "typescript": "^5"
   }

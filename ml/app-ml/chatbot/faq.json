@@ -1,0 +1,62 @@
+[
+  {
+    "id": "faq-deposit",
+    "question": "Tiền cọc phòng trọ là bao nhiêu và khi nào được hoàn lại?",
+    "answer": "Tiền cọc do chủ nhà quy định và được hiển thị trên trang chi tiết của từng phòng trọ. Khoản cọc thường được hoàn lại khi kết thúc thời gian thuê nếu không phát sinh thiệt hại hoặc khoản chưa thanh toán. Bạn nên xác nhận điều kiện hoàn cọc với chủ nhà qua mục chat trước khi thuê."
+  },
+  {
+    "id": "faq-cancel-homestay",
+    "question": "Chính sách hủy phòng của homestay hoặc khách sạn như thế nào?",
+    "answer": "Mỗi homestay/khách sạn có chính sách hủy riêng, hiển thị ở mục 'Chính sách hủy' trên trang chi tiết phòng. Bạn nên đọc kỹ chính sách này trước khi đặt phòng."
+  },
+  {
+    "id": "faq-how-to-book",
+    "question": "Làm sao để đặt phòng trên website?",
+    "answer": "Với homestay/khách sạn: mở trang chi tiết phòng, chọn ngày nhận và trả phòng trên lịch, kiểm tra tổng giá rồi nhấn đặt phòng (cần đăng nhập). Với phòng trọ thuê dài hạn: nhắn tin cho chủ nhà trong mục chat để hẹn xem phòng và thống nhất điều kiện thuê."
+  },
+  {
+    "id": "faq-utilities",
+    "question": "Tiền điện nước được tính ra sao?",
+    "answer": "Với phòng trọ, giá điện và giá nước do chủ nhà quy định, được ghi trên trang chi tiết phòng. Bạn nên hỏi thêm chủ nhà về cách chốt số điện nước hàng tháng và các khoản phí khác như internet, rác, gửi xe."
+  },
+  {
+    "id": "faq-refund",
+    "question": "Mình có thể hủy đặt phòng và được hoàn tiền không?",
+    "answer": "Việc hoàn tiền phụ thuộc vào chính sách hủy của từng homestay/khách sạn hiển thị trên trang phòng. Bạn xem chính sách đó để biết thời hạn hủy miễn phí và mức hoàn tiền."
+  },
+  {
+    "id": "faq-contact-host",
+    "question": "Làm thế nào để liên hệ với chủ nhà?",
+    "answer": "Bạn đăng nhập, mở trang chi tiết phòng và dùng mục chat để nhắn tin trực tiếp cho chủ nhà."
+  },
+  {
+    "id": "faq-payment",
+    "question": "Website hỗ trợ những phương thức thanh toán nào?",
+    "answer": "Thông tin về phương thức thanh toán sẽ được hiển thị ở bước đặt phòng. Với phòng trọ thuê dài hạn, hình thức thanh toán do bạn và chủ nhà thỏa thuận."
+  },
+  {
+    "id": "faq-checkin",
+    "question": "Giờ nhận phòng và trả phòng là mấy giờ?",
+    "answer": "Giờ nhận và trả phòng do từng chủ nhà quy định, bạn xem trong phần mô tả hoặc hỏi chủ nhà qua mục chat."
+  },
+  {
+    "id": "faq-host-listing",
+    "question": "Làm sao để đăng tin cho thuê phòng của mình?",
+    "answer": "Bạn đăng nhập, chọn chức năng cho thuê chỗ ở của bạn, chọn loại hình (phòng trọ hoặc homestay/khách sạn), điền thông tin, giá, hình ảnh và vị trí rồi đăng tin."
+  },
+  {
+    "id": "faq-verification",
+    "question": "Tài khoản có cần xác minh danh tính không?",
+    "answer": "Hiện bạn cần đăng ký tài khoản bằng email hoặc đăng nhập Google để dùng các chức năng đặt phòng, yêu thích và nhắn tin."
+  },
+  {
+    "id": "faq-visitors",
+    "question": "Quy định về việc dẫn khách đến thăm phòng ra sao?",
+    "answer": "Quy định về khách đến thăm do từng chủ nhà đặt ra. Bạn nên hỏi trực tiếp chủ nhà trước khi thuê."
+  },
+  {
+    "id": "faq-reviews",
+    "question": "Điểm đánh giá của phòng được tính như thế nào?",
+    "answer": "Điểm uy tín của mỗi phòng được tổng hợp từ nội dung đánh giá của khách (phân tích cảm xúc) kết hợp với số sao, và có điểm riêng cho vệ sinh, vị trí, chủ nhà, giá trị và tiện nghi."
+  }
+]

@@ -11,8 +11,8 @@ const ListingsPage = async () => {
         return (
             <ClientOnly>
                 <EmptyState
-                    title="No favorites found"
-                    subtitle="Looks like you have no favorite listings"
+                    title="Chưa có chỗ yêu thích"
+                    subtitle="Bấm trái tim trên tin đăng để lưu lại."
                 />
             </ClientOnly>
         )

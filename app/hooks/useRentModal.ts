@@ -1,15 +1,18 @@
 import { create } from "zustand";
+import { SafeListing } from "@/app/types";
 
 interface RentModalStore {
   isOpen: boolean;
-  onOpen: () => void;
+  editingListing: SafeListing | null;
+  onOpen: (listing?: SafeListing) => void;
   onClose: () => void;
 }
 
 const useRentModal = create<RentModalStore>((set) => ({
   isOpen: false,
-  onOpen: () => set({ isOpen: true }),
-  onClose: () => set({ isOpen: false }),
+  editingListing: null,
+  onOpen: (editingListing) => set({ isOpen: true, editingListing: editingListing ?? null }),
+  onClose: () => set({ isOpen: false, editingListing: null }),
 }));
 
 export default useRentModal;

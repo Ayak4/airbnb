@@ -3,6 +3,7 @@ import ClientOnly from "../components/ClientOnly";
 import getCurrentUser from "../actions/getCurrentUser";
 import getReservations from "../actions/getReservations";
 import ReservationsClient from "./ReservationsClient";
+import { isHostRole } from "../constants/account";
 
 const ReservationsPage = async () => {
     const currentUser = await getCurrentUser();
@@ -11,8 +12,19 @@ const ReservationsPage = async () => {
         return (
             <ClientOnly>
                 <EmptyState
-                    title="Unauthorized"
-                    subtitle="Please login"
+                    title="Bạn chưa đăng nhập"
+                    subtitle="Đăng nhập để xem đặt chỗ từ khách."
+                />
+            </ClientOnly>
+        )
+    }
+
+    if (!isHostRole(currentUser.role)) {
+        return (
+            <ClientOnly>
+                <EmptyState
+                    title="Trang dành cho người cho thuê"
+                    subtitle="Chỉ chủ nhà mới xem được các lượt đặt trên tin của mình."
                 />
             </ClientOnly>
         )
@@ -26,8 +38,8 @@ const ReservationsPage = async () => {
         return (
             <ClientOnly>
                 <EmptyState
-                    title="No reservations found"
-                    subtitle="Looks like you have no reservations on your properties"
+                    title="Chưa có đặt chỗ"
+                    subtitle="Khi khách đặt tin của bạn, danh sách sẽ hiện ở đây."
                 />
             </ClientOnly>
         )
@@ -37,7 +49,6 @@ const ReservationsPage = async () => {
         <ClientOnly>
             <ReservationsClient
                 reservations={reservations}
-                currentUser={currentUser}
             />
                
         </ClientOnly>

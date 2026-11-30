@@ -1,0 +1,154 @@
+[
+  {
+    "id": "l01",
+    "title": "Phòng trọ sinh viên gần ĐH Cần Thơ",
+    "description": "Phòng sạch sẽ, có gác lửng, máy lạnh, wifi miễn phí, chỗ gửi xe rộng, an ninh tốt gần chợ.",
+    "price": 1800000,
+    "priceUnit": "tháng",
+    "listingType": "rental_room",
+    "locationValue": "Ninh Kiều, Cần Thơ",
+    "category": [
+      "Gần trường",
+      "Có gác lửng"
+    ],
+    "roomCount": 1,
+    "bathroomCount": 1,
+    "guestCount": 2,
+    "electricityPrice": 3500,
+    "waterPrice": 20000,
+    "deposit": 1800000,
+    "imageSrc": "",
+    "reputation": 0.82
+  },
+  {
+    "id": "l02",
+    "title": "Phòng trọ giá rẻ có máy giặt chung",
+    "description": "Phòng 20m2 thoáng mát, có wifi, máy giặt dùng chung, không chung chủ, giờ giấc tự do.",
+    "price": 1200000,
+    "priceUnit": "tháng",
+    "listingType": "rental_room",
+    "locationValue": "Cái Răng, Cần Thơ",
+    "category": [
+      "Giá rẻ",
+      "Không chung chủ"
+    ],
+    "roomCount": 1,
+    "bathroomCount": 1,
+    "guestCount": 2,
+    "electricityPrice": 4000,
+    "waterPrice": 15000,
+    "deposit": 1000000,
+    "imageSrc": "",
+    "reputation": 0.64
+  },
+  {
+    "id": "l03",
+    "title": "Căn hộ mini có bếp riêng và ban công",
+    "description": "Căn hộ mini đầy đủ nội thất, bếp riêng, ban công thoáng, máy lạnh, thích hợp người đi làm.",
+    "price": 3800000,
+    "priceUnit": "tháng",
+    "listingType": "rental_room",
+    "locationValue": "Ninh Kiều, Cần Thơ",
+    "category": [
+      "Có bếp",
+      "Ban công",
+      "Nội thất"
+    ],
+    "roomCount": 1,
+    "bathroomCount": 1,
+    "guestCount": 2,
+    "electricityPrice": 3800,
+    "waterPrice": 25000,
+    "deposit": 3800000,
+    "imageSrc": "",
+    "reputation": 0.9
+  },
+  {
+    "id": "l04",
+    "title": "Homestay view đồi thông Đà Lạt",
+    "description": "Homestay phong cách châu Âu, view đồi thông, có bếp, lò sưởi, bãi đỗ xe, phù hợp gia đình và nhóm bạn.",
+    "price": 950000,
+    "priceUnit": "đêm",
+    "listingType": "homestay",
+    "locationValue": "Đà Lạt, Lâm Đồng",
+    "category": [
+      "View đẹp",
+      "Có bếp",
+      "Gần thiên nhiên"
+    ],
+    "roomCount": 3,
+    "bathroomCount": 2,
+    "guestCount": 6,
+    "cancellationPolicy": "Hủy miễn phí trước 3 ngày nhận phòng",
+    "imageSrc": "",
+    "reputation": 0.88
+  },
+  {
+    "id": "l05",
+    "title": "Khách sạn gần biển Nha Trang",
+    "description": "Khách sạn 3 sao cách biển 200m, có hồ bơi, ăn sáng, máy lạnh, wifi tốc độ cao.",
+    "price": 1200000,
+    "priceUnit": "đêm",
+    "listingType": "hotel",
+    "locationValue": "Nha Trang, Khánh Hòa",
+    "category": [
+      "Gần biển",
+      "Hồ bơi"
+    ],
+    "roomCount": 1,
+    "bathroomCount": 1,
+    "guestCount": 2,
+    "cancellationPolicy": "Hủy miễn phí trước 1 ngày",
+    "roomTypes": [
+      {
+        "name": "Deluxe Double",
+        "price": 1200000
+      },
+      {
+        "name": "Family Suite",
+        "price": 2100000
+      }
+    ],
+    "imageSrc": "",
+    "reputation": 0.76
+  },
+  {
+    "id": "l06",
+    "title": "Villa nghỉ dưỡng có hồ bơi cho nhóm lớn",
+    "description": "Villa 5 phòng ngủ, hồ bơi riêng, khu BBQ, sân vườn, cho phép thú cưng, phù hợp nhóm 10 người.",
+    "price": 4500000,
+    "priceUnit": "đêm",
+    "listingType": "homestay",
+    "locationValue": "Vũng Tàu, Bà Rịa - Vũng Tàu",
+    "category": [
+      "Hồ bơi",
+      "Nhóm lớn",
+      "Thú cưng"
+    ],
+    "roomCount": 5,
+    "bathroomCount": 4,
+    "guestCount": 12,
+    "cancellationPolicy": "Hoàn 50% nếu hủy trước 7 ngày",
+    "imageSrc": "",
+    "reputation": 0.71
+  },
+  {
+    "id": "l07",
+    "title": "Homestay nhỏ gần chợ nổi Cái Răng",
+    "description": "Homestay giản dị cho hai người, có wifi, máy lạnh, gần chợ nổi, hỗ trợ thuê xe máy.",
+    "price": 450000,
+    "priceUnit": "đêm",
+    "listingType": "homestay",
+    "locationValue": "Cái Răng, Cần Thơ",
+    "category": [
+      "Gần chợ nổi",
+      "Giá rẻ"
+    ],
+    "roomCount": 1,
+    "bathroomCount": 1,
+    "guestCount": 2,
+    "cancellationPolicy": "Hủy miễn phí trước 2 ngày",
+    "imageSrc": "",
+    "reputation": 0.69
+  }
+]

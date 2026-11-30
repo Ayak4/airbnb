@@ -1,6 +1,6 @@
 "use client";
 
-import { use, useCallback } from "react";
+import { useCallback } from "react";
 import { AiOutlineMinus, AiOutlinePlus } from "react-icons/ai";
 
 interface CounterProps {
@@ -8,12 +8,14 @@ interface CounterProps {
     subtitle?: string;
     value: number;
     onChange: (value: number) => void;   
+    showAddTen?: boolean;
 }
 const Counter: React.FC<CounterProps> = ({
     title,
     subtitle,
     value,
-    onChange
+    onChange,
+    showAddTen = false,
 }) => {
     const onAdd = useCallback(() => {
         onChange(value + 1);
@@ -26,6 +28,10 @@ const Counter: React.FC<CounterProps> = ({
 
 
         onChange(value - 1);
+    }, [onChange, value]);
+
+    const onAddTen = useCallback(() => {
+        onChange(value + 10);
     }, [onChange, value]);
 
 
@@ -88,6 +94,16 @@ const Counter: React.FC<CounterProps> = ({
                 >
                   <AiOutlinePlus/>  
                 </div>
+                {showAddTen && (
+                    <button
+                        type="button"
+                        onClick={onAddTen}
+                        aria-label={`Tăng ${title ?? "số lượng"} thêm 10`}
+                        className="rounded-lg border border-neutral-300 px-3 py-2 text-sm font-semibold text-neutral-700 transition hover:bg-neutral-50"
+                    >
+                        +10
+                    </button>
+                )}
             </div>
         </div>
      );

@@ -8,7 +8,7 @@ interface IParams {
 
 export async function POST(
     request: Request, 
-    { params }: { params: IParams }
+    { params }: { params: Promise<IParams> }
 ) {
     const currentUser = await getCurrentUser();
 
@@ -16,13 +16,13 @@ export async function POST(
         return NextResponse.error();
     }
 
-    const { listingsId } = params;
+    const { listingsId } = await params;
 
     if (!listingsId || typeof listingsId !== 'string') {
         throw new Error('Invalid ID');
     }
 
-    let favoriteIds = [...(currentUser.favoriteIds || [])];
+    const favoriteIds = [...(currentUser.favoriteIds || [])];
 
     favoriteIds.push(listingsId);
 
@@ -41,7 +41,7 @@ export async function POST(
 
 export async function DELETE(
     request: Request, 
-    { params }: { params: IParams }
+    { params }: { params: Promise<IParams> }
 ) {
     const currentUser = await getCurrentUser();
 
@@ -49,7 +49,7 @@ export async function DELETE(
         return NextResponse.error();
     }
 
-    const { listingsId } = params;
+    const { listingsId } = await params;
 
     if (!listingsId || typeof listingsId !== 'string') {
         throw new Error('Invalid ID');

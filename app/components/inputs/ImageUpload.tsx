@@ -46,7 +46,7 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
                         <>
                             <TbPhotoPlus size={50}/>
                             <div className="text-lg font-semibold">
-                                Click to upload
+                                Bấm để tải ảnh
                             </div>
                         </>
                     )}

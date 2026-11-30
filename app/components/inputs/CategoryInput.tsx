@@ -1,8 +1,5 @@
 "use client";
-import { Icon } from "next/dist/lib/metadata/types/metadata-types";
-import { IconType } from "react-icons";
-
-   
+import type { IconType } from "react-icons";
 
 interface CategoriesInputProps {
     icon: IconType;
@@ -10,6 +7,7 @@ interface CategoriesInputProps {
     selected?: boolean;
     onClick: (value: string) => void;
 }
+
 const CategoriesInput: React.FC<CategoriesInputProps> = ({
     icon: Icon,
     label,
@@ -20,7 +18,7 @@ const CategoriesInput: React.FC<CategoriesInputProps> = ({
         <div
         onClick={() => onClick(label)}
         className={`
-            roundered-xl
+            rounded-xl
             border-2
             p-4
             flex
